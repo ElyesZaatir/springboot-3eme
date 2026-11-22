@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpringBot - API Documentation</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .api-doc { max-width: 900px; margin: 0 auto; }
+        .api-endpoint { margin-bottom: 1.5rem; padding: 1.5rem; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); border-left: 4px solid var(--primary); }
+        .api-endpoint h3 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .api-method { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+        .api-get { background: #dbeafe; color: #1d4ed8; }
+        .api-post { background: #dcfce7; color: #166534; }
+        .api-put { background: #fef3c7; color: #92400e; }
+        .api-delete { background: #fee2e2; color: #991b1b; }
+        .api-url { color: var(--primary); font-family: 'Courier New', monospace; margin: 0.5rem 0; }
+        .api-desc { color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .api-response { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; font-family: 'Courier New', monospace; font-size: 0.85rem; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand"><i class="fas fa-rocket"></i> SpringBot</a>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#external">External</a></li>
+                <li><a href="api-doc.html">API Docs</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="main-content" style="padding: 2rem 0;">
+        <div class="api-doc">
+            <h1 style="margin-bottom: 1.5rem;"><i class="fas fa-book"></i> API Reference</h1>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">All available API endpoints</p>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-get">GET</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">GET /api/health</code></h3>
+                <p class="api-desc">Check application health status</p>
+                <p style="color:var(--text-light);font-size:0.9rem;">Returns: status, timestamp, version</p>
+            </div>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-get">GET</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">GET /api/products</code></h3>
+                <p class="api-desc">Get all products</p>
+                <p style="color:var(--text-light);font-size:0.9rem;">Returns: status, count, products[]</p>
+            </div>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-get">GET</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">GET /api/products/search?q={name}</code></h3>
+                <p class="api-desc">Search products by name</p>
+                <p style="color:var(--text-light);font-size:0.9rem;">Parameters: q (product name keyword)</p>
+            </div>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-get">GET</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">GET /api/products/{id}</code></h3>
+                <p class="api-desc">Get product by ID</p>
+                <p style="color:var(--text-light);font-size:0.9rem;">Returns: product details or 404</p>
+            </div>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-post">POST</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">POST /api/products</code></h3>
+                <p class="api-desc">Create a new product</p>
+                <p style="color:var(--text-light);font-size:0.9rem;">Body: { name, price, description, category }</p>
+                <div class="api-response">{
+  "name": "Laptop",
+  "price": 999.99,
+  "description": "High-performance laptop",
+  "category": "electronics"
+}</div>
+            </div>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-put">PUT</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">PUT /api/products/{id}</code></h3>
+                <p class="api-desc">Update an existing product</p>
+            </div>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-delete">DELETE</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">DELETE /api/products/{id}</code></h3>
+                <p class="api-desc">Delete a product by ID</p>
+            </div>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-get">GET</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">GET /api/exchange</code></h3>
+                <p class="api-desc">Get exchange rates from external service</p>
+                <p style="color:var(--text-light);font-size:0.9rem;">Returns: current exchange rates for major currencies</p>
+            </div>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-get">GET</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">GET /api/weather?city={name}</code></h3>
+                <p class="api-desc">Get weather data from external service</p>
+                <p style="color:var(--text-light);font-size:0.9rem;">Parameters: city (city name, optional)</p>
+            </div>
+
+            <div class="api-endpoint">
+                <h3><span class="api-method api-get">GET</span> <code style="background:var(--bg);padding:2px 8px;border-radius:4px;">GET /</code></h3>
+                <p class="api-desc">Redirect to main application</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

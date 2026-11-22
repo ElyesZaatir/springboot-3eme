@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpringBot - Modern Web Service Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <i class="fas fa-rocket"></i> SpringBot
+            </a>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#external">External</a></li>
+                <li><a href="#api-status">API Status</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <h1 class="section-title">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </h1>
+                <p class="subtitle">Welcome to SpringBot Web Service Platform</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-box"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="product-count">0</span>
+                            <span class="stat-label">Products</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-exchange-alt"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="exch-status">Loading...</span>
+                            <span class="stat-label">Exchange Service</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-cloud"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="weather-status">Loading...</span>
+                            <span class="stat-label">Weather Service</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-server"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="api-status">Loading...</span>
+                            <span class="stat-label">API Health</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="section">
+            <div class="container">
+                <h1 class="section-title">
+                    <i class="fas fa-boxes-stacked"></i>
+                    Products
+                </h1>
+                <p class="subtitle">Browse, search, and manage products</p>
+
+                <div class="products-toolbar">
+                    <div class="search-box">
+                        <input type="text" id="product-search" placeholder="Search products by name...">
+                        <button id="search-btn" class="btn-primary"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                    <button id="add-product-btn" class="btn-primary"><i class="fas fa-plus"></i> Add Product</button>
+                </div>
+
+                <div id="products-grid" class="products-grid">
+                    <!-- Products loaded dynamically -->
+                </div>
+
+                <div id="product-form" class="product-form" style="display:none;">
+                    <div class="form-card">
+                        <h3>Add New Product</h3>
+                        <form id="add-product-form" class="form-grid">
+                            <div class="form-group">
+                                <label for="prod-name">Name</label>
+                                <input type="text" id="prod-name" placeholder="Product name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-price">Price</label>
+                                <input type="number" id="prod-price" step="0.01" placeholder="0.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-category">Category</label>
+                                <input type="text" id="prod-category" placeholder="Category" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prod-desc">Description</label>
+                                <textarea id="prod-desc" placeholder="Description" rows="3"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save</button>
+                                <button type="button" id="cancel-product-btn" class="btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- External Services Section -->
+        <section id="external" class="section">
+            <div class="container">
+                <h1 class="section-title">
+                    <i class="fas fa-globe"></i>
+                    External Services
+                </h1>
+                <p class="subtitle">Explore real-time data from external APIs</p>
+
+                <!-- Exchange Rates -->
+                <div class="card exchange-card">
+                    <div class="card-header">
+                        <i class="fas fa-money-bill-transfer"></i>
+                        Exchange Rates
+                    </div>
+                    <div class="card-body">
+                        <button id="load-exchange-btn" class="btn-primary" onclick="loadExchangeRates()">
+                            <i class="fas fa-sync"></i> Refresh Rates
+                        </button>
+                        <div id="exchange-result" class="result-area">
+                            <div class="result-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>Click to load exchange rates</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather -->
+                <div class="card weather-card">
+                    <div class="card-header">
+                        <i class="fas fa-cloud-sun"></i>
+                        Weather
+                    </div>
+                    <div class="card-body">
+                        <div class="weather-input-row">
+                            <input type="text" id="weather-city" placeholder="City name (e.g. Paris)">
+                            <button id="weather-search-btn" class="btn-primary" onclick="loadWeather()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                        <div id="weather-result" class="result-area">
+                            <div class="result-placeholder">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>Click to get weather data</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Status -->
+                <div class="card api-status-card">
+                    <div class="card-header">
+                        <i class="fas fa-check-circle"></i>
+                        API Status
+                    </div>
+                    <div class="card-body">
+                        <button id="health-btn" class="btn-primary" onclick="checkHealth()">
+                            <i class="fas fa-heartbeat"></i> Check Health
+                        </button>
+                        <div id="health-result" class="result-area">
+                            <div class="result-placeholder">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Click to check API status</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 SpringBot Project. All rights reserved.</p>
+            <p class="footer-note">A Java Spring Boot Web Service with External API Integration</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
