@@ -5,7 +5,7 @@ import com.springbot.service.ProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
+
 import java.util.List;
 import java.util.Map;
 
@@ -23,7 +23,7 @@ public class ProductController {
     public ResponseEntity<List<Product>> getAllProducts() {
         List<Product> products = productService.getAllProducts();
         if (products.isEmpty()) {
-            return ResponseEntity.ok(Map.of("message", "No products found"));
+            return ResponseEntity.ok(List.of());
         }
         return ResponseEntity.ok(products);
     }

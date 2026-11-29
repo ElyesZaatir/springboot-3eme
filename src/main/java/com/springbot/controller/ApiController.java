@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/v1")
 public class ApiController {
 
     private final ProductService productService;
@@ -43,6 +43,7 @@ public class ApiController {
         return ResponseEntity.ok(response);
     }
 
+    // --- Product Endpoints ---
     @PostMapping("/products")
     public ResponseEntity<Map<String, Object>> createProduct(@RequestBody Product product) {
         Product created = productService.createProduct(product);
@@ -52,7 +53,7 @@ public class ApiController {
         ));
     }
 
-    // --- External Service Endpoints ---
+    // --- External Service Endpoints ----
     @GetMapping("/exchange")
     public ResponseEntity<Map<String, Object>> getExchangeRates() {
         Map<String, Object> data = externalService.getExchangeRates();
